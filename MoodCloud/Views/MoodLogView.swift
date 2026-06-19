@@ -59,10 +59,10 @@ struct MoodLogView: View {
                 // Stage header
                 VStack(spacing: 4) {
                     Text(stage.title)
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
+                        .font(.system(size: 22, weight: .medium))
                         .multilineTextAlignment(.center)
                     Text("Step \(stage.rawValue + 1) of \(Stage.allCases.count)")
-                        .font(.caption)
+                        .font(.caption.weight(.regular))
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 20)
@@ -147,7 +147,7 @@ struct MoodLogView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Label("Something else?", systemImage: "pencil")
-                    .font(.subheadline.weight(.medium))
+                    .font(.subheadline.weight(.regular))
                     .foregroundStyle(.secondary)
 
                 TextField("Type your mood…", text: $customMood)
@@ -170,7 +170,7 @@ struct MoodLogView: View {
                         Image(systemName: "chevron.left")
                         Text("Back")
                     }
-                    .font(.headline)
+                    .font(.subheadline.weight(.regular))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
@@ -192,7 +192,7 @@ struct MoodLogView: View {
                         ProgressView().tint(.white)
                     } else {
                         Text(stage == .submit ? "Save Check-in" : "Continue")
-                            .font(.headline)
+                            .font(.subheadline.weight(.medium))
                         if stage != .submit {
                             Image(systemName: "chevron.right")
                         }
@@ -338,10 +338,10 @@ struct LevelSliderSection: View {
                     .frame(width: 120, height: 120)
                 VStack(spacing: 2) {
                     Text("\(Int(value))")
-                        .font(.system(size: 52, weight: .bold, design: .rounded))
+                        .font(.system(size: 52, weight: .thin))
                         .foregroundStyle(color)
                     Text("/ 5")
-                        .font(.subheadline)
+                        .font(.subheadline.weight(.light))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -383,7 +383,7 @@ struct NoteSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Optional — write anything on your mind.")
-                .font(.subheadline)
+                .font(.subheadline.weight(.regular))
                 .foregroundStyle(.secondary)
 
             TextEditor(text: $note)
@@ -445,10 +445,10 @@ struct ReviewRow: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(label)
-                    .font(.caption.weight(.semibold))
+                    .font(.caption.weight(.regular))
                     .foregroundStyle(.secondary)
                 Text(value)
-                    .font(.body)
+                    .font(.body.weight(.regular))
                     .lineLimit(2)
             }
             Spacer()

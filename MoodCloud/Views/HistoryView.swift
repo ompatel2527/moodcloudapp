@@ -88,9 +88,9 @@ struct HistoryView: View {
                             .font(.system(size: 44))
                             .foregroundStyle(.secondary)
                         Text("No entries found")
-                            .font(.headline)
+                            .font(.subheadline.weight(.medium))
                         Text("Try adjusting your search or filters.")
-                            .font(.footnote)
+                            .font(.footnote.weight(.regular))
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
@@ -180,7 +180,7 @@ struct HistoryEntryRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text(entry.mood.capitalized)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.subheadline.weight(.regular))
                     Spacer()
                     Text(entry.date.formatted(.dateTime.hour().minute()))
                         .font(.caption2)

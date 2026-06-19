@@ -26,7 +26,7 @@ struct MoodButton: View {
                     .animation(.spring(response: 0.25, dampingFraction: 0.6), value: isSelected)
 
                 Text(title)
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: 11, weight: .regular))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

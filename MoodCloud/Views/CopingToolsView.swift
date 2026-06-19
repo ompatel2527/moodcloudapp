@@ -225,12 +225,12 @@ struct ToolCard: View {
             }
 
             Text(tool.title)
-                .font(.subheadline.weight(.semibold))
+                .font(.subheadline.weight(.medium))
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
 
             Text(tool.description)
-                .font(.caption)
+                .font(.caption.weight(.regular))
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
 
@@ -238,7 +238,7 @@ struct ToolCard: View {
 
             HStack {
                 Text(tool.category)
-                    .font(.caption2.weight(.semibold))
+                    .font(.caption2.weight(.regular))
                     .foregroundStyle(tool.color)
                 Spacer()
                 Image(systemName: "arrow.right.circle.fill")

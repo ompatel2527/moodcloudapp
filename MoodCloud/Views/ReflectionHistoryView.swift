@@ -21,9 +21,9 @@ struct ReflectionHistoryView: View {
                             .font(.system(size: 52))
                             .foregroundStyle(.secondary)
                         Text("No reflections yet")
-                            .font(.title3.bold())
+                            .font(.title3.weight(.medium))
                         Text("Complete a guided journaling tool to see your reflections here.")
-                            .font(.footnote)
+                            .font(.footnote.weight(.regular))
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 40)
@@ -80,7 +80,7 @@ struct ReflectionRow: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(reflection.suggestionLabel)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.subheadline.weight(.regular))
                 Text(reflection.date.formatted(.relative(presentation: .named)))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -115,9 +115,9 @@ struct ReflectionDetailView: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(reflection.suggestionLabel)
-                        .font(.title2.bold())
+                        .font(.title2.weight(.medium))
                     Text(reflection.date.formatted(.dateTime.weekday(.wide).month().day().hour().minute()))
-                        .font(.subheadline)
+                        .font(.subheadline.weight(.regular))
                         .foregroundStyle(.secondary)
                 }
                 .padding(.horizontal)
@@ -132,7 +132,7 @@ struct ReflectionDetailView: View {
                                 .background(Color.purple)
                                 .clipShape(Circle())
                             Text(pair.0)
-                                .font(.footnote.weight(.semibold))
+                                .font(.footnote.weight(.regular))
                                 .foregroundStyle(.secondary)
                         }
 

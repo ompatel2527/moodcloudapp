@@ -47,9 +47,9 @@ struct HomeView: View {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(greetingText)
-                                .font(.system(size: 28, weight: .bold, design: .rounded))
+                                .font(.system(size: 26, weight: .medium))
                             Text(Date().formatted(.dateTime.weekday(.wide).month().day()))
-                                .font(.subheadline)
+                                .font(.subheadline.weight(.regular))
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -98,7 +98,7 @@ struct HomeView: View {
                             Image(systemName: "plus.circle.fill")
                                 .font(.title3)
                             Text("Log Today's Mood")
-                                .font(.headline)
+                                .font(.subheadline.weight(.medium))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
@@ -152,7 +152,7 @@ struct StatPill: View {
                     .font(.caption)
                     .foregroundStyle(color)
                 Text(value)
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .medium))
             }
             Text(label)
                 .font(.system(size: 10, weight: .medium))
@@ -172,7 +172,7 @@ struct LatestMoodCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Label("Latest Check-in", systemImage: "clock.fill")
-                    .font(.caption.weight(.semibold))
+                    .font(.caption.weight(.regular))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text(entry.date.formatted(.relative(presentation: .named)))
@@ -191,7 +191,7 @@ struct LatestMoodCard: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(entry.mood.capitalized)
-                        .font(.title2.bold())
+                        .font(.title2.weight(.medium))
 
                     HStack(spacing: 12) {
                         MiniGauge(label: "Stress", value: entry.stressLevel,
@@ -290,9 +290,9 @@ struct EmptyStateCard: View {
                 .font(.system(size: 40))
                 .foregroundStyle(.blue.gradient)
             Text("No moods logged yet")
-                .font(.headline)
+                .font(.subheadline.weight(.medium))
             Text("Log your first check-in to see insights here.")
-                .font(.footnote)
+                .font(.footnote.weight(.regular))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
@@ -309,7 +309,7 @@ struct RecentEntriesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Recent")
-                .font(.headline)
+                .font(.subheadline.weight(.medium))
 
             ForEach(entries) { entry in
                 HStack(spacing: 12) {
@@ -318,9 +318,9 @@ struct RecentEntriesSection: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(entry.mood.capitalized)
-                            .font(.subheadline.weight(.medium))
+                            .font(.subheadline.weight(.regular))
                         Text(entry.date.formatted(.relative(presentation: .named)))
-                            .font(.caption)
+                            .font(.caption.weight(.regular))
                             .foregroundStyle(.secondary)
                     }
 
