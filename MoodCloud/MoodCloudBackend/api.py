@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -41,6 +41,9 @@ db.init_db()
 # Request / Response models
 # ---------------------------------------------------------------------------
 
+MAX_SQLITE_ID = 2**63 - 1
+
+
 class CheckInRequest(BaseModel):
     mood: str
     stress_level: int = Field(ge=1, le=5)
@@ -50,7 +53,7 @@ class CheckInRequest(BaseModel):
 
 
 class FeedbackRequest(BaseModel):
-    intervention_log_id: int = Field(gt=0)
+    intervention_log_id: int = Field(gt=0, le=MAX_SQLITE_ID)
     selected: bool = True
     helpful: Optional[bool] = None
     completed: Optional[bool] = None
@@ -161,7 +164,7 @@ def recent_moods(limit: int = Query(default=20, ge=1, le=100)) -> dict:
 
 
 @app.get("/moods/{mood_entry_id}", tags=["moods"])
-def get_mood(mood_entry_id: int) -> dict:
+def get_mood(mood_entry_id: int = Path(gt=0, le=MAX_SQLITE_ID)) -> dict:
     entry = db.get_mood_entry(mood_entry_id)
     if not entry:
         raise HTTPException(status_code=404, detail="Mood entry not found")
