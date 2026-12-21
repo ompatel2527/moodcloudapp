@@ -143,7 +143,12 @@ def submit_feedback(payload: FeedbackRequest) -> dict:
         completed=payload.completed,
         duration_seconds=payload.duration_seconds,
         journal_prompt_text=payload.journal_prompt_text,
-        copied_from_optional_note=payload.copied_from_optional_note,
+        # Preserve the source on unrelated updates. Replacement text defaults to original writing.
+        copied_from_optional_note=(
+            payload.copied_from_optional_note
+            if payload.journal_prompt_text is not None or "copied_from_optional_note" in payload.model_fields_set
+            else None
+        ),
     )
     return {
         "message": "Feedback saved",
